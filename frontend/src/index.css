@@ -1,0 +1,270 @@
+:root {
+  --azul: #1f3a68;
+  --azul-claro: #2f5597;
+  --fundo: #f1f3f7;
+  --borda: #dde1e8;
+  --texto: #2b2f36;
+  --cinza: #6b7280;
+  --verde: #1e8e4e;
+  --vermelho: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  margin: 0;
+}
+
+h2, h3 {
+  margin-top: 0;
+}
+
+/* ---------- topo ---------- */
+.topo {
+  background: var(--azul);
+  color: white;
+  padding: 14px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topo .titulo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.topo .usuario {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.conteudo {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 20px;
+}
+
+/* ---------- cards ---------- */
+.caixa {
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.resumo .item {
+  background: white;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--azul-claro);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.resumo .rotulo {
+  font-size: 13px;
+  color: var(--cinza);
+}
+
+.resumo .valor {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+/* ---------- tabelas ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  background: #f6f7fa;
+  color: var(--cinza);
+  font-weight: 600;
+  padding: 10px;
+  border-bottom: 2px solid var(--borda);
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--borda);
+}
+
+tr:hover td {
+  background: #fafbfd;
+}
+
+/* ---------- formularios ---------- */
+input, select {
+  padding: 8px 10px;
+  border: 1px solid #c8cdd6;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--azul-claro);
+}
+
+.form-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+button {
+  background: var(--azul-claro);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--azul);
+}
+
+button:disabled {
+  background: #aab3c2;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: white;
+  color: var(--azul-claro);
+  border: 1px solid var(--azul-claro);
+}
+
+button.perigo {
+  background: white;
+  color: var(--vermelho);
+  border: 1px solid var(--vermelho);
+}
+
+button.perigo:hover {
+  background: var(--vermelho);
+  color: white;
+}
+
+button.pequeno {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+/* ---------- abas da secretaria ---------- */
+.abas {
+  display: flex;
+  gap: 5px;
+  border-bottom: 2px solid var(--borda);
+  margin-bottom: 20px;
+}
+
+.abas button {
+  background: none;
+  color: var(--cinza);
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.abas button.ativa {
+  color: var(--azul);
+  border-bottom-color: var(--azul);
+  font-weight: bold;
+}
+
+/* ---------- etiquetas de status ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.etiqueta.ABERTA, .etiqueta.ABERTO { background: #e3ecfb; color: var(--azul-claro); }
+.etiqueta.ATIVA { background: #dcf3e5; color: var(--verde); }
+.etiqueta.CANCELADA, .etiqueta.FECHADO { background: #fbe3e0; color: var(--vermelho); }
+.etiqueta.OBRIGATORIA { background: #ece6fa; color: #5b3fa8; }
+.etiqueta.OPTATIVA { background: #fdf0d9; color: #a86b00; }
+
+/* ---------- mensagens ---------- */
+.msg {
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+.msg.ok {
+  background: #dcf3e5;
+  color: var(--verde);
+}
+
+.msg.erro {
+  background: #fbe3e0;
+  color: var(--vermelho);
+}
+
+.vazio {
+  color: var(--cinza);
+  font-style: italic;
+}
+
+/* ---------- login ---------- */
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+}
+
+.login {
+  width: 340px;
+  margin: 0;
+}
+
+.login label {
+  display: block;
+  font-size: 13px;
+  color: var(--cinza);
+  margin: 12px 0 4px;
+}
+
+.login input, .login button {
+  width: 100%;
+}
+
+.login button {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.login .dica {
+  font-size: 12px;
+  color: var(--cinza);
+  text-align: center;
+  margin-top: 15px;
+}
