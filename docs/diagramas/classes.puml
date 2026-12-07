@@ -1,0 +1,99 @@
+@startuml classes
+abstract class Usuario {
+  - id : String
+  - nome : String
+  - login : String
+  - senha : String
+  - tipo : String
+}
+class Aluno {
+  - matricula : String
+  - cursoId : String
+}
+class Professor
+class Secretaria
+
+class Curso {
+  - id : String
+  - nome : String
+  - creditos : int
+}
+
+class Disciplina {
+  + {static} MIN_ALUNOS : int = 3
+  + {static} MAX_ALUNOS : int = 60
+  - id : String
+  - nome : String
+  - creditos : int
+  - valor : double
+  - status : StatusDisciplina
+  - inscritos : long
+  + estaCheia() : boolean
+  + podeAtivar() : boolean
+}
+
+class Matricula {
+  - id : String
+  - tipo : TipoMatricula
+  - semestre : String
+  - data : LocalDateTime
+}
+
+class PeriodoMatricula {
+  - id : String
+  - semestre : String
+  - inicio : LocalDate
+  - fim : LocalDate
+  - aberto : boolean
+}
+
+class Cobranca {
+  - id : String
+  - semestre : String
+  - valorTotal : double
+  - atualizadaEm : LocalDateTime
+}
+
+enum StatusDisciplina {
+  ABERTA
+  ATIVA
+  CANCELADA
+}
+enum TipoMatricula {
+  OBRIGATORIA
+  OPTATIVA
+}
+
+class MatriculaService {
+  + matricular(alunoId, disciplinaId, tipo) : Matricula
+  + cancelar(matriculaId) : void
+  + listarDoAluno(alunoId) : List<Matricula>
+}
+class PeriodoService {
+  + atual() : PeriodoMatricula
+  + abrir(semestre) : PeriodoMatricula
+  + encerrar() : PeriodoMatricula
+}
+class CobrancaService {
+  + notificar(alunoId, semestre) : void
+}
+class UsuarioService {
+  + criar(usuario) : Usuario
+  + login(login, senha) : Usuario
+}
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+
+Curso "1" o-- "*" Disciplina
+Aluno "*" --> "1" Curso
+Professor "1" --> "*" Disciplina : leciona
+Aluno "1" --> "0..6" Matricula
+Matricula "*" --> "1" Disciplina
+Aluno "1" --> "*" Cobranca
+
+MatriculaService ..> PeriodoService
+MatriculaService ..> CobrancaService
+PeriodoService ..> CobrancaService
+@enduml
