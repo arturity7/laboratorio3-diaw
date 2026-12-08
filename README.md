@@ -297,7 +297,13 @@ classDiagram
 
 ### 🔑 Variáveis de Ambiente
 
-O back-end lê a URI do banco da variável `MONGODB_URI`:
+O back-end lê a URI do banco da variável `MONGODB_URI`. O jeito mais fácil é criar o arquivo `backend/.env` (ele está no `.gitignore`, então a senha não vai para o GitHub):
+
+```properties
+MONGODB_URI=mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+```
+
+Ou definir a variável direto no terminal:
 
 ```bash
 # PowerShell
