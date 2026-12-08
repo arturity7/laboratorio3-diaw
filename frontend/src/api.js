@@ -16,3 +16,8 @@ export async function api(metodo, caminho, corpo) {
   const texto = await resposta.text()
   return texto ? JSON.parse(texto) : null
 }
+
+// mostra o valor no formato brasileiro (R$ 1.234,56)
+export function dinheiro(valor) {
+  return (valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}

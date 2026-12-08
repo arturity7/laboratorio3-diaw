@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from '../api'
+import { api, dinheiro } from '../api'
 
 function PainelAluno({ aluno }) {
   const [periodo, setPeriodo] = useState(null)
@@ -84,7 +84,7 @@ function PainelAluno({ aluno }) {
         </div>
         <div className="item">
           <div className="rotulo">Valor do semestre</div>
-          <div className="valor">R$ {cobranca ? cobranca.valorTotal.toFixed(2) : '0.00'}</div>
+          <div className="valor">{dinheiro(cobranca?.valorTotal)}</div>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ function PainelAluno({ aluno }) {
               <tr key={d.id}>
                 <td>{d.nome}</td>
                 <td>{d.creditos}</td>
-                <td>R$ {d.valor.toFixed(2)}</td>
+                <td>{dinheiro(d.valor)}</td>
                 <td>{d.inscritos} / 60</td>
                 <td>
                   {jaMatriculado(d.id) ? (

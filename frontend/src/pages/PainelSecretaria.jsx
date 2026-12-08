@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from '../api'
+import { api, dinheiro } from '../api'
 
 const ABAS = [
   { id: 'periodo', nome: 'Período' },
@@ -281,7 +281,7 @@ function Disciplinas() {
               <td>{nomeDe(cursos, d.cursoId)}</td>
               <td>{nomeDe(professores, d.professorId)}</td>
               <td>{d.creditos}</td>
-              <td>R$ {d.valor.toFixed(2)}</td>
+              <td>{dinheiro(d.valor)}</td>
               <td>{d.inscritos} / 60</td>
               <td><span className={'etiqueta ' + d.status}>{d.status}</span></td>
               <td>
@@ -459,7 +459,7 @@ function Cobrancas() {
     <div className="caixa">
       <h3>Cobranças</h3>
       <p className="vazio">
-        Enviadas automaticamente pelo sistema de matrículas. Total: <b>R$ {total.toFixed(2)}</b>
+        Enviadas automaticamente pelo sistema de matrículas. Total: <b>{dinheiro(total)}</b>
       </p>
       <table>
         <thead>
@@ -475,7 +475,7 @@ function Cobrancas() {
             <tr key={c.id}>
               <td>{nomeDe(alunos, c.alunoId)}</td>
               <td>{c.semestre}</td>
-              <td>R$ {c.valorTotal.toFixed(2)}</td>
+              <td>{dinheiro(c.valorTotal)}</td>
               <td>{c.atualizadaEm ? new Date(c.atualizadaEm).toLocaleString('pt-BR') : '-'}</td>
             </tr>
           ))}
