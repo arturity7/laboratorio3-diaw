@@ -297,27 +297,37 @@ classDiagram
 
 ### 🔑 Variáveis de Ambiente
 
-O back-end lê a URI do banco da variável `MONGODB_URI`. O jeito mais fácil é criar o arquivo `backend/.env` (ele está no `.gitignore`, então a senha não vai para o GitHub):
+O back-end lê a URI do banco da variável `MONGODB_URI`. O jeito mais fácil é copiar o modelo `backend/.env.example` para `backend/.env` e colocar a sua URI do Atlas. O `.env` está no `.gitignore`, então a senha não vai para o GitHub.
+
+```bash
+cd backend
+cp .env.example .env        # Windows (PowerShell): copy .env.example .env
+```
+
+Conteúdo do `backend/.env`:
 
 ```properties
 MONGODB_URI=mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
 ```
 
-Ou definir a variável direto no terminal:
+Também dá para definir a variável direto no terminal, sem arquivo:
 
 ```bash
 # PowerShell
-$env:MONGODB_URI="mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/matriculas"
+$env:MONGODB_URI="mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority"
 
 # Git Bash / Linux
-export MONGODB_URI="mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/matriculas"
+export MONGODB_URI="mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority"
 ```
 
 | Variável | Descrição | Exemplo |
 | :--- | :--- | :--- |
-| `MONGODB_URI` | URI de conexão do MongoDB Atlas | `mongodb+srv://usuario:senha@cluster0.xxxxx.mongodb.net/matriculas` |
+| `MONGODB_URI` | URI de conexão do MongoDB Atlas | `mongodb+srv://usuario:senha@cluster0.xxxxx.mongodb.net/` |
 
-Se a variável não existir, ele tenta usar um MongoDB local (`mongodb://localhost:27017/matriculas`).
+- O nome do banco (`matriculas`) já está no `application.properties`, então não precisa colocar na URI.
+- Use uma senha sem `@ : / ? #`, porque esses caracteres quebram a URI.
+- No Atlas, libere o seu IP em **Network Access**.
+- Se a variável não existir, o sistema tenta usar um MongoDB local (`mongodb://localhost:27017/matriculas`).
 
 O front-end não usa variáveis de ambiente: a URL da API (`http://localhost:8080/api`) fica em `frontend/src/api.js`.
 
@@ -340,6 +350,15 @@ cd ..
 
 ### ⚡ Como Executar a Aplicação
 
+São dois terminais abertos ao mesmo tempo: um para o back-end e outro para o front-end.
+
+**Resumo:**
+1. Crie o `backend/.env` com a sua `MONGODB_URI` (ver acima).
+2. Terminal 1: `cd backend` e `.\mvnw.cmd spring-boot:run`.
+3. Espere aparecer `Started MatriculasApplication` no log.
+4. Terminal 2: `cd frontend`, `npm install` e `npm run dev`.
+5. Abra `http://localhost:5173` e entre com `admin` / `admin`.
+
 #### Terminal 1: Back-end (Spring Boot)
 
 ```bash
@@ -347,7 +366,7 @@ cd backend
 ./mvnw spring-boot:run      # no Windows (cmd/PowerShell): .\mvnw.cmd spring-boot:run
 ```
 
-Sobe em `http://localhost:8080`. Na primeira execução (banco vazio) o sistema cria dados de exemplo: 4 cursos, 8 professores, 26 disciplinas, 20 alunos e o período **2027/1** já aberto com algumas matrículas.
+Sobe em `http://localhost:8080`. Se aparecer `Port 8080 was already in use`, é porque já tem um back-end aberto: feche o outro terminal (Ctrl+C) antes. Na primeira execução (banco vazio) o sistema cria dados de exemplo: 4 cursos, 8 professores, 26 disciplinas, 20 alunos e o período **2027/1** já aberto com algumas matrículas.
 
 | Perfil | Usuário | Senha |
 |--------|---------|-------|
